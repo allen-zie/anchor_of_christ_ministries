@@ -103,9 +103,22 @@ export default function Home() {
       {/* Hero Section */}
       <section
         ref={heroRef}
-        className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-light-gray to-white"
+        className="relative isolate overflow-hidden pt-32 pb-20 px-4 sm:px-6 lg:px-8"
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <video
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src={HomeBackgroundVideo} type="video/webm" />
+        </video>
+        <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-white/80 via-white/55 to-white/80" />
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
           {/* Left Content */}
           <div className="space-y-6">
             <div className="inline-block px-4 py-2 bg-gold/10 border border-gold rounded-full">
@@ -139,23 +152,6 @@ export default function Home() {
             <FloatingAnchorLogo />
           </div>
         </div>
-      </section>
-
-      {/* Home background video, directly beneath the hero. */}
-      <section className="relative isolate h-[clamp(15rem,38vw,34rem)] overflow-hidden bg-deep-blue" aria-hidden="true">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        >
-          <source src={HomeBackgroundVideo} type="video/webm" />
-        </video>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-deep-blue/20 via-transparent to-deep-blue/25" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-white" />
       </section>
 
       {/* Ministry Pillars */}
