@@ -7,6 +7,7 @@ import FloatingAnchorLogo from '@/components/FloatingAnchorLogo';
 import { ArrowRight, CalendarDays, Clock3, Heart, MapPin, Users, Globe, Hand } from 'lucide-react';
 import { formatEventDate, getUpcomingEvents } from '@/lib/events';
 import ProphetImage from '@/content/images/Prophet6.webp';
+import HomeBackgroundVideo from '@/content/videos/HomeBackgroundVideo.webm';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -138,6 +139,23 @@ export default function Home() {
             <FloatingAnchorLogo />
           </div>
         </div>
+      </section>
+
+      {/* Home background video, directly beneath the hero. */}
+      <section className="relative isolate h-[clamp(15rem,38vw,34rem)] overflow-hidden bg-deep-blue" aria-hidden="true">
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        >
+          <source src={HomeBackgroundVideo} type="video/webm" />
+        </video>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-deep-blue/20 via-transparent to-deep-blue/25" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-white" />
       </section>
 
       {/* Ministry Pillars */}
