@@ -3,7 +3,7 @@ import { Link } from 'wouter';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Footer from '@/components/Footer';
-import ThreeDBoat from '@/components/ThreeDBoat';
+import FloatingAnchorLogo from '@/components/FloatingAnchorLogo';
 import { ArrowRight, CalendarDays, Clock3, Heart, MapPin, Users, Globe, Hand } from 'lucide-react';
 import { formatEventDate, getUpcomingEvents } from '@/lib/events';
 import ProphetImage from '@/content/images/Prophet6.webp';
@@ -133,9 +133,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right 3D Content */}
-          <div className="h-96 lg:h-full">
-            <ThreeDBoat />
+          {/* Right Anchor Logo */}
+          <div className="h-96 lg:h-[34rem]">
+            <FloatingAnchorLogo />
           </div>
         </div>
       </section>
